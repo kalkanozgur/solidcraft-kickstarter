@@ -1,0 +1,15 @@
+{
+  "name": "symmetry-check",
+  "purpose": "Mirror a body across a plane and intersect it with the original. Symmetric when the overlap volume equals the body volume. Run as a batch with dry_run: true, so nothing is kept.",
+  "mode": "R*",
+  "settings": {
+    "BODY": "Part",
+    "PLANE": "YZ"
+  },
+  "pass": "interferences[0].volume_mm3 == measure volume of {BODY} (rel. tol 1e-6). Difference = volume - overlap = material that breaks symmetry; interferences[0].bbox/center show where the overlap is, not the difference.",
+  "commands": [
+    { "command": "solid.mirror", "params": { "bodies": ["{BODY}"], "plane": "{PLANE}", "body_name": "SymCheck_Mirror", "name": "SymCheck" } },
+    { "command": "inspect.interference", "params": { "bodies": ["{BODY}"], "against": ["SymCheck_Mirror"] } },
+    { "command": "measure", "params": { "body": "{BODY}", "summary": true } }
+  ]
+}

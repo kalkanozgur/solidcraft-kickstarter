@@ -1,0 +1,17 @@
+{
+  "name": "print-export",
+  "purpose": "Mark the print face of a body, check every body to print has one, export STL/3MF laid on the print faces at Z = 0. Add one body.print_face step per body.",
+  "mode": "W",
+  "settings": {
+    "BODY": "Part",
+    "PRINT_FACE_POINT": [0, 0, 10],
+    "PATH": "<project>/mechanical/print/3mf/<slug>_<part>_rNN.3mf"
+  },
+  "pass": "body.print_faces all_set == true; the export's print_faces lists every body meant to be laid; no 'written as it lies' warning. PATH must be inside a folder the MCP server may use (--allow-path).",
+  "notes": "W: body.print_face is stored in the design (save afterwards). The export itself is W* (disk only). Not allowed in dry_run (export writes to disk).",
+  "commands": [
+    { "command": "body.print_face", "params": { "body": "{BODY}", "point": "{PRINT_FACE_POINT}" } },
+    { "command": "body.print_faces", "params": { "bodies": ["{BODY}"] } },
+    { "command": "file.export", "params": { "path": "{PATH}", "bodies": ["{BODY}"], "lay_on_print_faces": true } }
+  ]
+}
