@@ -1,6 +1,6 @@
 ---
 name: solidcraft-kickstarter
-description: Runs a hardware/CAD project end to end — new project skeleton (README EN+TR, CLAUDE.md, HANDOFF, devlog, ADR, git) and parametric model revisions, checks and STEP/3MF export through the SolidCraft MCP. Use when starting a new project or working on a SolidCraft design.
+description: Parametric model revisions, checks and STEP/3MF export through the SolidCraft MCP, with an optional hardware project skeleton. Use when working on a SolidCraft design. Use its project skeleton only when the user names this skill.
 ---
 
 # SolidCraft Kickstarter — project + model workflow
@@ -27,7 +27,7 @@ Take them from the user's CLAUDE.md / memory / project instructions if given the
 
 ## Shared rules
 - **Don't assume, ask.** Decisions via option cards (AskUserQuestion): title `[Topic] short question`, 3 real options + a 4th `Remind / Skip`. Skip or no answer → state the assumption in the next message and add it to the devlog (and session log, if any) under `Assumptions`.
-- **Step by step:** short tabular report after each step → approval → next step. No writes or changes without approval.
+- **Step by step:** short tabular report after each step. Ask before overwriting, deleting or exporting over a file, and before expensive design decisions; routine, reversible steps go ahead.
 - Folder and file names English, kebab-case, ASCII only. Documents in `DOC_LANG`; README EN + TR. Chat reports follow the user's language.
 - SI units; mechanical mm, angles °, tolerances ±. Dates ISO `YYYY-MM-DD`.
 - Never overwrite the original: `file.save_as` a working copy, a new revisioned file on disk.
