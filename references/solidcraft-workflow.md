@@ -13,7 +13,7 @@ SolidCraft MCP core tools: `inspect_design`, `batch`, `call_command`, `find_comm
 Read only the one you need, once per session. This file adds the project process around them.
 
 ## 1. Way of working
-- Step-by-step approval, option cards, "don't assume, ask": SKILL.md > Shared rules.
+- Step-by-step reports, when to ask, option cards, "don't assume, ask": SKILL.md > Shared rules.
 - User says "let's talk before touching SolidCraft" → no commands.
 - Reports short, technical, table-heavy, in the user's language.
 - User proposes a method → first inspect the existing reference design **read-only**, then apply.
