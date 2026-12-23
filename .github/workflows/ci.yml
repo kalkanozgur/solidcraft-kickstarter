@@ -1,0 +1,46 @@
+# On every PR and push to main: skill header, recipe files and links between files.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Skill and recipes
+        shell: python
+        run: |
+          import json, pathlib, re, sys
+          errors = []
+          text = pathlib.Path("SKILL.md").read_text(encoding="utf-8")
+          head = re.match(r"---\n(.*?)\n---\n", text, re.S)
+          for key in ("name", "description"):
+              if not head or not re.search(rf"^{key}: \S", head[1], re.M):
+                  errors.append(f"SKILL.md: {key} missing")
+          for path in re.findall(r"`(references/[\w-]+\.md)`", text):
+              if not pathlib.Path(path).exists():
+                  errors.append(f"SKILL.md: {path} not found")
+          index = pathlib.Path("recipes/INDEX.md").read_text(encoding="utf-8")
+          for file in pathlib.Path("recipes").rglob("*.json"):
+              if file.name not in index:
+                  errors.append(f"{file}: not listed in INDEX.md")
+              json.loads(file.read_text(encoding="utf-8"))
+          print("\n".join(errors) or "ok")
+          sys.exit(bool(errors))
+      - name: Links between files
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress --exclude 'releases$' './**/*.md'
