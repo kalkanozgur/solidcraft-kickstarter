@@ -9,7 +9,7 @@ Two modes, one project layout. The folders Mode A creates decide where Mode B's 
 
 | Mode | Trigger | Guide |
 |---|---|---|
-| **A — Project start** | "new project", "start a project", adding a module, adding handoff to an old project | `references/project-skeleton.md` |
+| **A — Project start** | The user names this skill and asks for a project skeleton, a new module or a handoff file | `references/project-skeleton.md` |
 | **B — SolidCraft parametric** | Design revision, checks, STEP/STL/3MF export, recipe library | `references/solidcraft-workflow.md` |
 | Session log (optional) | End of a session that changed a model or files, if `LOG_ROOT` is set | `references/session-log.md` |
 
@@ -26,7 +26,7 @@ Read only the guide you need; never load them all.
 Take them from the user's CLAUDE.md / memory / project instructions if given there. An existing project's `CLAUDE.md` > General > Language overrides `DOC_LANG`.
 
 ## Shared rules
-- **Don't assume, ask.** Decisions via option cards (AskUserQuestion): title `[Topic] short question`, 3 real options + a 4th `Remind / Skip`. Skip or no answer → state the assumption in the next message and add it to the devlog (and session log, if any) under `Assumptions`.
+- **Don't assume, ask.** Decisions via option cards (AskUserQuestion): title `[Topic] short question`, 2–3 real options with the recommended one first, then `Remind / Skip` last. Skip or no answer → state the assumption in the next message and add it to the devlog (and session log, if any) under `Assumptions`.
 - **Step by step:** short tabular report after each step. Ask before overwriting, deleting or exporting over a file, and before expensive design decisions; routine, reversible steps go ahead.
 - Folder and file names English, kebab-case, ASCII only. Documents in `DOC_LANG`; README EN + TR. Chat reports follow the user's language.
 - SI units; mechanical mm, angles °, tolerances ±. Dates ISO `YYYY-MM-DD`.
