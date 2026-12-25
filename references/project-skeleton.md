@@ -35,7 +35,7 @@ Ask in plain text (no card): project name + 1–2 sentence purpose. If `<ROOT>` 
 ├─ .gitattributes
 └─ docs/
    ├─ requirements.md
-   ├─ devlog/<YYYY-MM>.md
+   ├─ devlog/<YYYY-MM-DD>.md
    ├─ decisions/ADR-0001-project-kickoff.md
    └─ reference/        # datasheets, app notes, PDFs
 ```
@@ -217,8 +217,8 @@ Format: Keep a Changelog. Versioning: CLAUDE.md > Versioning.
 - Project skeleton
 ```
 
-### docs/devlog/<YYYY-MM>.md
-One file per month, newest entry at the bottom. Entry template:
+### docs/devlog/<YYYY-MM-DD>.md
+One file per day; add later entries of the same day at the bottom. Existing monthly files stay as they are. Entry template:
 ```markdown
 ## YYYY-MM-DD — <short title>
 - **Done:** …
@@ -317,7 +317,7 @@ git commit -m "chore: project skeleton"
 ## 5. Logging layers
 | Layer | Where | When |
 |---|---|---|
-| Project progress | `docs/devlog/YYYY-MM.md` | Every meaningful progress/decision |
+| Project progress | `docs/devlog/YYYY-MM-DD.md` | Every meaningful progress/decision |
 | Cross-tool handoff | `HANDOFF.md` | End of session / low tokens (overwritten, no history) |
 | Release note | `CHANGELOG.md` | On a release/rev or a user-visible change |
 | Decisions | `docs/decisions/ADR-*` | Expensive / hard-to-reverse decision |

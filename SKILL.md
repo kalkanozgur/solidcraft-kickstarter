@@ -42,7 +42,7 @@ Take them from the user's CLAUDE.md / memory / project instructions if given the
 | Reusable recipes | `RECIPE_LIB/` + `RECIPE_LIB/INDEX.md` |
 | STEP | `mechanical/export/step/<slug>_<part>_rNN.step` |
 | STL / 3MF | `mechanical/export/stl/`, `mechanical/print/3mf/` |
-| Progress summary (3–5 lines) | `docs/devlog/YYYY-MM.md` |
+| Progress summary (3–5 lines) | `docs/devlog/YYYY-MM-DD.md` |
 | Expensive design decision (material, assembly method, split) | `docs/decisions/ADR-XXXX-<topic>.md` |
 | Release note | `CHANGELOG.md` → `cad(mech): …` |
 | End-of-session handoff | `HANDOFF.md` |
